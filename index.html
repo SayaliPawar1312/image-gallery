@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Image-Gallery</title>
+    <style>
+        .main-img {
+
+
+            width: 300px;
+            height: 350px;
+            border-radius: 10px;
+        }
+
+        .gallery-container {
+            width: fit-content;
+            margin: 10px auto;
+            display: flex;
+            align-items: center;
+        }
+
+        .btn-slide {
+            display: flex;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            cursor: pointer;
+            border: 1px solid black;
+            margin: 5px;
+        }
+
+        .preview-img {
+            height: 100px;
+            width: 100px;
+            margin: 0 5px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .gallery-preview {
+            display: flex;
+            overflow-x: scroll;
+            width: 60%;
+            margin: 0 auto;
+        }
+
+        #title {
+            text-align: center;
+        }
+
+        #description {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 style="text-align: center; color: #990033">Novel- Gallery</h1>
+    <div class="gallery-container">
+        <span class="btn-slide btn-left" onclick="slideLeft()">&lt;</span>
+        <img src="./images/novel1.webp" alt="image1" class="main-img" id="mainImage">
+        <span class=" btn-slide btn-right" onclick="slideRight()">&gt;</span>
+    </div>
+    <h3 id="title">It end with us</h3>
+    <p id="description">“Just because someone hurts you doesn’t mean you can simply stop loving them.”
+    </p>
+    <div class="gallery-preview" id="gallery-preview">
+
+    </div>
+    <script>
+        const IMAGES = [
+            {
+                url: "./images/novel1.webp",
+                title: "It end with us",
+                description: "Just because someone hurts you doesn’t mean you can simply stop loving them."
+            },
+            {
+                url: "./images/novel2.jpg",
+                title: "Gone girl",
+                description:"There’s something disturbing about recalling a warm memory and feeling utterly cold."
+            },
+            {
+                url: "./images/novel3.avif",
+                title: "The great gatsby",
+                description: "Can’t repeat the past? Why of course you can"
+            },
+            {
+                url: "./images/novel4.avif",
+                title: "The books thief",
+                description: "The only thing worse than a boy who hates you: a boy that loves you."
+            },
+            {
+                url: "./images/novel5.jpg",
+                title: "Behind closed doors",
+                description: "No one sees what happens behind closed doors."
+            },
+            {
+                url: "./images/novel6.webp",
+                title: "Little women",
+                description: "I am not afraid of storms, for I am learning how to sail my ship"
+            }
+        ]
+        let currentIndex = 1;
+        function showCurrentIndexImage() {
+            const imgElement = document.getElementById("mainImage");
+            const headerElement = document.getElementById("title");
+            const descriptionElement = document.getElementById("description");
+
+            const currentImage = IMAGES[currentIndex];
+
+            imgElement.src = currentImage.url;
+            headerElement.innerText = currentImage.title;
+            descriptionElement.innerText = currentImage.description;
+        }
+        function slideLeft() {
+            if (currentIndex > 0) {
+                currentIndex--;
+            }
+            else {
+                currentIndex = IMAGES.length - 1;
+            }
+            showCurrentIndexImage();
+        }
+        function slideRight() {
+            if (currentIndex < IMAGES.length - 1) {
+                currentIndex++;
+            }
+            else {
+                currentIndex = 0;
+            }
+            showCurrentIndexImage();
+        }
+        function showImage(index) {
+            currentIndex = index;
+            showCurrentIndexImage();
+        }
+        function createGalleryPreview() {
+            const galleryPreviewContainer = document.getElementById("gallery-preview");
+            galleryPreviewContainer.innerHTML = "";
+            for (let i = 0; i < IMAGES.length; i++) {
+                const currentImage = IMAGES[i];
+                galleryPreviewContainer.innerHTML += `<img src='${currentImage.url}' class='preview-img'
+                onclick='showImage(${i})'/>`;
+            }
+        }
+        createGalleryPreview();
+
+    </script>
+</body>
+</html>
